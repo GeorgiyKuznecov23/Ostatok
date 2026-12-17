@@ -261,3 +261,18 @@ Metro — сборщик: собирает TypeScript-код проекта в �
 Store и hooks помещены в src/state, поскольку src/app зарезервирован Expo Router для маршрутов.
 Цепочка: экран → RTK Query queryFn → apiManager.products → productsApi → transportService → сеть; DTO валидируется как прежде. Полный каталог DummyJSON (limit=0), поиск и порции локальные; карточки также имеют endpoint по id. Demo id отделены префиксом demo:. Ошибка одного id не влияет на другой. Выбранные id при недоступности данных остаются в списке.
 Матрица и ретроспектива: docs/sprint-5-checks.md. Тег для публикации: sprint-5 (локальный архив, GitHub не изменён).
+
+## Sprint 6 — системные разрешения и Platform API
+Кузнецов Георгий, Бинф-24. Expo SDK 58. На физическом устройстве требуется development build (не Expo Go): `npm ci`, `npx eas-cli build --profile development --platform android`, установить APK, `npx expo start --dev-client`. Локально при наличии Android SDK: `npx expo run:android`. iOS: `npx expo run:ios` (macOS, Xcode, подпись). Для preview: `npx eas-cli build --profile preview --platform android`. EAS требует собственного аккаунта и настройки проекта; сборка здесь не запускалась.
+На карточке: фото с камеры/системного picker, геометка, локальное 30-секундное напоминание и Share. Ссылка `ostatok://topic/42` (доступна в установленной сборке), demo: параметр demo=1. Нажатие на уведомление проверяет payload и дедуплицируется по request/action ID.
+| Разрешение | Причина | Когда |
+|---|---|---|
+| Камера | фото товара | только «Сделать фото» |
+| Системный выбор фото | одно выбранное изображение | picker без широкого доступа к галерее |
+| Foreground location | координаты товара | только «Добавить геометку» |
+| Уведомления | одно напоминание | только «Напомнить», канал Android создаётся до запроса |
+| Микрофон, фоновые координаты | не нужны | не запрашиваются |
+Отказ допускает повтор, если canAskAgain; иначе открыть настройки. AppState перечитывает доступ в active без запроса. iOS provisional — тихая доставка.
+Хранилище AsyncStorage: card-platform:v1:<id>, JSON {version:1,cardId,photo:{name,width,height,timestamp},location:{latitude,longitude,accuracy,timestamp},reminder:{id,timestamp}}. Отсутствующие разделы опускаются. Фото копируется в documents/card-photos, сначала файл, затем метаданные, затем удаление старого файла. Обновления сериализуются по ID, очередь уведомлений сверяется при старте и открытии карточки. Избранное остаётся только в памяти; удаление флага не удаляет метаданные. Share не отправляет фото и координаты. Повреждённые записи не перезаписываются автоматически.
+Sprint 10: миграция ключей v1 в таблицу card_platform (cardId PRIMARY KEY, photoName/width/height/photoTimestamp, latitude/longitude/accuracy/locationTimestamp, reminderId/reminderTimestamp); валидация старой записи перед транзакцией, проверка файла и системной очереди, удаление старого ключа только после успешной записи.
+Ретроспектива: отделены платформенный слой и репозиторий; долг — физический тест камеры, native manifest/Info.plist и сборка, восстановление picker после убийства Android-процесса. См. docs/sprint-6-checks.md.

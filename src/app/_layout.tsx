@@ -5,6 +5,7 @@
  * @module
  */
 
+import { NotificationRouter } from '../features/platform/NotificationRouter';
 import { Provider } from 'react-redux';
 import { store } from '../state/store';
 import { Stack } from 'expo-router';
@@ -29,6 +30,7 @@ export default function RootLayout() {
         <Stack.Screen name="topic/[id]" options={{ title: 'Карточка' }} />
         <Stack.Screen name="+not-found" options={{ title: 'Не найдено' }} />
       </Stack>
+      <NotificationRouter/>
       <StatusBar style="dark" />
     </SelectionProvider></Provider>
   );

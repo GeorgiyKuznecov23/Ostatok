@@ -7,6 +7,7 @@
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { PlatformPanel } from '../../platform/PlatformPanel';
 import { FavoriteButton } from '../../favorites/ui/FavoriteButton';
 import { favoriteKey } from '../../favorites/model/selectors';
 import { topics as demoTopics } from '../data/fixtures';
@@ -209,6 +210,7 @@ function TopicInfo({ topic, demo, selected, onToggleSelect }: TopicInfoProps) {
       </Pressable>
       <Text style={{marginTop:12}}>Учебный сервис: без сохранения</Text>
       <FavoriteButton id={favoriteKey(topic.id,demo)} title={topic.title}/>
+      <PlatformPanel key={favoriteKey(topic.id,demo)} id={topic.id} demo={demo} title={topic.title}/>
     </ScrollView>
   );
 }

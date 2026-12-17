@@ -4,7 +4,8 @@
  * @module
  */
 
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { Pressable, Text, View } from '../../../shared/theme/theme';
 
 import { FavoriteButton } from '../../favorites/ui/FavoriteButton';
 import { favoriteKey } from '../../favorites/model/selectors';
@@ -65,7 +66,7 @@ export function TopicCard({
       )}
 
       <View style={styles.info}>
-        <Text style={styles.title} numberOfLines={2}>
+        <Text style={styles.title} >
           {topic.title}
         </Text>
         <Text style={styles.meta}>
@@ -157,6 +158,8 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 4,
     marginTop: 8,
   },
   stock: {

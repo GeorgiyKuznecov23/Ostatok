@@ -4,8 +4,10 @@
  * @module
  */
 
+import { SoundSettings } from '../settings/SoundSettings';
 import Constants from 'expo-constants';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ScrollView, Text } from '../../shared/theme/theme';
 
 /**
  * Экран «О приложении». Только текст, данных с сервера здесь нет.
@@ -39,6 +41,7 @@ export function AboutScreen() {
         такой ссылке, даже если каталог ещё не загружен.
       </Text>
 
+      <SoundSettings/>
       <Text style={styles.footer}>Учебный проект, дисциплина «Разработка мобильных приложений».</Text>
     </ScrollView>
   );

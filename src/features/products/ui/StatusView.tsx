@@ -4,7 +4,8 @@
  * @module
  */
 
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet } from 'react-native';
+import { Pressable, Text, View } from '../../../shared/theme/theme';
 
 /**
  * Индикатор загрузки по центру экрана с подписью.

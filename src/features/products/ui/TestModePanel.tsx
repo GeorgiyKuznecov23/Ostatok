@@ -5,7 +5,8 @@
  */
 
 import { useState, useSyncExternalStore } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '../../../shared/theme/theme';
 
 import {
   getTestScenario,

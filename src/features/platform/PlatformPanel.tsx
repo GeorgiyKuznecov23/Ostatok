@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Image, Linking, Pressable, Share, Text, View } from 'react-native';
+import { AppState, Image, Linking, Share } from 'react-native';
+import { Pressable, Text, View } from '../../shared/theme/theme';
 import { createURL } from 'expo-linking';
 import { emptyMetadata, type Metadata } from './metadata';
 import { deletePhoto, photoUri, readCard, savePhoto, updateCard } from './repository';

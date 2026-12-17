@@ -5,6 +5,7 @@
  * @module
  */
 
+import { usePalette } from '../../shared/theme/theme';
 import { useAppSelector } from '../../state/hooks';
 import { selectFavoriteCount } from '../../features/favorites/model/selectors';
 import { Tabs } from 'expo-router';
@@ -26,9 +27,10 @@ function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
  * @returns Нижнюю панель вкладок.
  */
 export default function TabsLayout() {
+  const palette=usePalette();
   const count = useAppSelector(selectFavoriteCount);
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: '#1565c0' }}>
+    <Tabs screenOptions={{ tabBarActiveTintColor: palette.accent }}>
       <Tabs.Screen
         name="index"
         options={{

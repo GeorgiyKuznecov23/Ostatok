@@ -6,16 +6,8 @@
 
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef } from 'react';
-import {
-  FlatList,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type ListRenderItem,
-} from 'react-native';
+import { FlatList, StyleSheet, type ListRenderItem } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from '../../../shared/theme/theme';
 
 import { getCategoryLabel } from '../model/categories';
 import { getErrorDetails, getErrorMessage } from '../model/errorMessages';
@@ -256,7 +248,8 @@ const styles = StyleSheet.create({
     color: '#e65100',
   },
   search: {
-    height: 44,
+    minHeight: 44,
+    paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 10,
     borderWidth: 1,
@@ -272,6 +265,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
     marginTop: 8,
   },
   summary: {

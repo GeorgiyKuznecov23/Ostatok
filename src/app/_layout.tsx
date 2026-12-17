@@ -5,10 +5,17 @@
  * @module
  */
 
+import { useEffect } from 'react';
+import { useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Stack, ThemeProvider, DarkTheme, DefaultTheme } from 'expo-router';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
+import { FontReady, tokens } from '../shared/theme/theme';
+import { SoundController } from '../features/settings/SoundSettings';
 import { NotificationRouter } from '../features/platform/NotificationRouter';
 import { Provider } from 'react-redux';
 import { store } from '../state/store';
-import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { SelectionProvider } from '../features/products/model/selection';
@@ -22,16 +29,25 @@ import { SelectionProvider } from '../features/products/model/selection';
  *
  * @returns Разметку навигации приложения.
  */
+void SplashScreen.preventAutoHideAsync().catch(()=>undefined);
 export default function RootLayout() {
+  const [loaded,error]=useFonts({OstatokSans:require("../../assets/fonts/DejaVuSans.ttf")});
+  const dark=useColorScheme()==="dark";
+  const palette=dark?tokens.dark:tokens.light;
+  const base=dark?DarkTheme:DefaultTheme;
+  const theme={...base,colors:{...base.colors,background:palette.background,card:palette.surface,text:palette.text,border:palette.divider,primary:palette.accent}};
+  useEffect(()=>{if(loaded||error)void SplashScreen.hideAsync().catch(()=>undefined);},[loaded,error]);
+  if(!loaded&&!error)return null;
   return (
-    <Provider store={store}><SelectionProvider>
+    <GestureHandlerRootView style={{flex:1}}><ThemeProvider value={theme}><FontReady loaded={loaded}><Provider store={store}><SelectionProvider>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="topic/[id]" options={{ title: 'Карточка' }} />
         <Stack.Screen name="+not-found" options={{ title: 'Не найдено' }} />
       </Stack>
       <NotificationRouter/>
-      <StatusBar style="dark" />
-    </SelectionProvider></Provider>
+      <SoundController/>
+      <StatusBar style={dark?"light":"dark"} />
+    </SelectionProvider></Provider></FontReady></ThemeProvider></GestureHandlerRootView>
   );
 }

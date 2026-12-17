@@ -4,7 +4,8 @@
  * @module
  */
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Text, View } from '../../../shared/theme/theme';
 
 import { getStockStatus, type StockStatus } from '../model/stock';
 

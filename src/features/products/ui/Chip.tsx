@@ -4,7 +4,8 @@
  * @module
  */
 
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Pressable, Text } from '../../../shared/theme/theme';
 
 /** Props чипа. */
 export type ChipProps = {

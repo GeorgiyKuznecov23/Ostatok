@@ -5,7 +5,8 @@
  */
 
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '../../../shared/theme/theme';
 
 import { PlatformPanel } from '../../platform/PlatformPanel';
 import { FavoriteButton } from '../../favorites/ui/FavoriteButton';
@@ -301,6 +302,8 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 6,
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: '#e9e9e9',
@@ -310,6 +313,7 @@ const styles = StyleSheet.create({
     color: '#777',
   },
   rowValue: {
+    flexShrink: 1,
     fontSize: 14,
     color: '#222',
     fontWeight: '600',

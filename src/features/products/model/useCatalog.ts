@@ -22,6 +22,7 @@ const PAGE_SIZE = 20;
 export type CatalogState = {
   /** Откуда данные: с сервера или демо. */
   source: DataSource;
+  isFetching: boolean;
   /** Состояние загрузки списка: загрузка, успех или ошибка. */
   status: ListStatus;
   /** Ошибка загрузки или `null`. */
@@ -143,6 +144,7 @@ export function useCatalog(): CatalogState {
 
   return {
     source: list.source,
+    isFetching: list.isFetching,
     status: list.status,
     error: list.error,
     reload: list.reload,

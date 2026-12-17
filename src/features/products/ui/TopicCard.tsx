@@ -6,6 +6,8 @@
 
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { FavoriteButton } from '../../favorites/ui/FavoriteButton';
+import { favoriteKey } from '../../favorites/model/selectors';
 import type { Topic } from '../model/Topic';
 import { getCategoryLabel } from '../model/categories';
 import { StockBadge } from './StockBadge';
@@ -14,6 +16,7 @@ import { StockBadge } from './StockBadge';
 export type TopicCardProps = {
   /** Товар, который нужно показать. Обязательный. */
   topic: Topic;
+  demo?: boolean;
   /** Что сделать при нажатии на карточку. Получает номер товара. Обязательный. */
   onPress: (id: string) => void;
   /** Показывать ли описание. Необязательный, по умолчанию `true`. */
@@ -36,13 +39,16 @@ export type TopicCardProps = {
  */
 export function TopicCard({
   topic,
+  demo = false,
   onPress,
   showDescription = true,
   selected = false,
   onToggleSelect,
 }: TopicCardProps) {
   return (
+    <View style={{marginBottom:10}}>
     <Pressable
+      accessibilityRole="button"
       onPress={() => onPress(topic.id)}
       style={({ pressed }) => [
         styles.card,
@@ -92,6 +98,8 @@ export function TopicCard({
         )}
       </View>
     </Pressable>
+    <FavoriteButton id={favoriteKey(topic.id,demo)} title={topic.title}/>
+    </View>
   );
 }
 

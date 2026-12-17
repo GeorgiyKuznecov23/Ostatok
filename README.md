@@ -245,3 +245,19 @@ Metro — сборщик: собирает TypeScript-код проекта в �
 - Sprint 2: интерактивный каталог — `FlatList`, поиск, фильтры, отметка для дозаказа, hook `useCatalog`.
 - Sprint 4: сетевой каталог — данные из DummyJSON, карточка по id, ошибки, повтор, демо-режим, логи.
 - Sprint 3: навигация на Expo Router — вкладки, экран карточки `/topic/[id]`, прямая ссылка, возврат с сохранением списка, обработка неверных адресов.
+
+## Sprint 5 — управление состоянием и избранное
+Кузнецов Георгий, Бинф-24. Expo SDK 58, React Native 0.88.0.
+Запуск: Node.js (совместимый с SDK 58), `npm ci`, `npx expo start`; Android: `npm run android`; iOS: `npm run ios`. Проверки: `npm run typecheck`, `npm run lint`, `npm test -- --runInBand`.
+Учебный сервис: без сохранения. Избранное сбрасывается при полном завершении процесса; дозаказ остаётся отдельной существующей функцией. Кнопка «Ошибка следующего изменения» доступна в dev-режиме: нажмите её и измените избранное, через 700 мс будет откат; повтор успешен.
+| Значение | Владелец | Срок жизни | Изменение |
+|---|---|---|---|
+| Поиск, категория, остаток, порция 20, режим демо | useCatalog/useProductList | экран | useState |
+| Избранные ID, pending, errors | favoritesSlice | процесс | toggleFavorite → started/succeeded/failed |
+| Серверные товары/статус | catalogApi RTK Query | подписка + кэш | query/refetch |
+| ID, число и строки избранного | memoized selectors | вычисляемые данные | исходные ID + кэш |
+| Дозаказ | существующий SelectionProvider | процесс | toggleSelected |
+| Персистентные данные | будущий Sprint | нет | нет |
+Store и hooks помещены в src/state, поскольку src/app зарезервирован Expo Router для маршрутов.
+Цепочка: экран → RTK Query queryFn → apiManager.products → productsApi → transportService → сеть; DTO валидируется как прежде. Полный каталог DummyJSON (limit=0), поиск и порции локальные; карточки также имеют endpoint по id. Demo id отделены префиксом demo:. Ошибка одного id не влияет на другой. Выбранные id при недоступности данных остаются в списке.
+Матрица и ретроспектива: docs/sprint-5-checks.md. Тег для публикации: sprint-5 (локальный архив, GitHub не изменён).

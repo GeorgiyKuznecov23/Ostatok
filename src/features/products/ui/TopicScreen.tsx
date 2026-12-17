@@ -7,6 +7,8 @@
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { FavoriteButton } from '../../favorites/ui/FavoriteButton';
+import { favoriteKey } from '../../favorites/model/selectors';
 import { topics as demoTopics } from '../data/fixtures';
 import { getCategoryLabel } from '../model/categories';
 import { getErrorDetails, getErrorMessage } from '../model/errorMessages';
@@ -205,6 +207,8 @@ function TopicInfo({ topic, demo, selected, onToggleSelect }: TopicInfoProps) {
           {selected ? '✓ В дозаказе' : '+ В дозаказ'}
         </Text>
       </Pressable>
+      <Text style={{marginTop:12}}>Учебный сервис: без сохранения</Text>
+      <FavoriteButton id={favoriteKey(topic.id,demo)} title={topic.title}/>
     </ScrollView>
   );
 }

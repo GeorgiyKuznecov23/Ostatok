@@ -5,6 +5,8 @@
  * @module
  */
 
+import { useAppSelector } from '../../state/hooks';
+import { selectFavoriteCount } from '../../features/favorites/model/selectors';
 import { Tabs } from 'expo-router';
 import { Text, type ColorValue } from 'react-native';
 
@@ -24,6 +26,7 @@ function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
  * @returns Нижнюю панель вкладок.
  */
 export default function TabsLayout() {
+  const count = useAppSelector(selectFavoriteCount);
   return (
     <Tabs screenOptions={{ tabBarActiveTintColor: '#1565c0' }}>
       <Tabs.Screen
@@ -34,6 +37,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color }) => <TabIcon symbol="☰" color={color} />,
         }}
       />
+      <Tabs.Screen name="favorites" options={{title:"Избранное",tabBarBadge:count || undefined,tabBarIcon:({color})=><TabIcon symbol="★" color={color}/>}} />
       <Tabs.Screen
         name="about"
         options={{

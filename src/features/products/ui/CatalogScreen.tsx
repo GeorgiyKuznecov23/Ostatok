@@ -73,6 +73,7 @@ export function CatalogScreen() {
   const renderItem: ListRenderItem<Topic> = ({ item }) => (
     <TopicCard
       topic={item}
+      demo={catalog.source === "demo"}
       onPress={openTopic}
       selected={catalog.selectedIds.includes(item.id)}
       onToggleSelect={catalog.toggleSelected}
@@ -146,13 +147,14 @@ export function CatalogScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         {__DEV__ && <TestModePanel />}
+        <Text>Учебный сервис: без сохранения</Text>
 
         {catalog.source === 'demo' && (
           <View style={styles.demoBanner}>
             <Text style={styles.demoText}>
               Демо-данные: сервер недоступен, показаны тестовые товары.
             </Text>
-            <Pressable onPress={catalog.reload}>
+            <Pressable disabled={catalog.isFetching} onPress={catalog.reload}>
               <Text style={styles.link}>Вернуться к сети</Text>
             </Pressable>
           </View>
@@ -207,7 +209,7 @@ export function CatalogScreen() {
               Найдено: {catalog.foundCount} из {catalog.topics.length}
             </Text>
             {catalog.source === 'network' && (
-              <Pressable onPress={catalog.reload}>
+              <Pressable disabled={catalog.isFetching} onPress={catalog.reload}>
                 <Text style={styles.link}>Обновить</Text>
               </Pressable>
             )}
